@@ -73,7 +73,7 @@ function launchTest(argument, callback) {
 
     function buildErrorMessage(e) {
         let stack = "";
-        var je = main.javaException(e);
+        let je = main.javaException(e);
         if (je && je.constructor.$meta) {
             stack = je.constructor.$meta.name + ": ";
             stack += je.getMessage();
@@ -85,8 +85,8 @@ function launchTest(argument, callback) {
 }
 
 function launchWasmTest(path, argument, callback) {
-    var output = [];
-    var outputBuffer = "";
+    let output = [];
+    let outputBuffer = "";
 
     function putwchar(charCode) {
         if (charCode === 10) {
