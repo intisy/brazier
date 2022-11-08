@@ -15,19 +15,18 @@
  */
 package org.teavm.backend.wasm.runtime;
 
+import org.teavm.backend.wasm.WasmHeap;
 import org.teavm.interop.Address;
 
 public final class WasiBuffer {
-    private static byte[] argBuffer = new byte[256];
-
     private WasiBuffer() {
     }
 
     public static int getBufferSize() {
-        return argBuffer.length;
+        return WasmHeap.bufferSize;
     }
 
     public static Address getBuffer() {
-        return Address.ofData(argBuffer);
+        return WasmHeap.buffer;
     }
 }
