@@ -16,7 +16,7 @@
 package org.teavm.backend.wasm.dwarf;
 
 import java.util.function.Consumer;
-import org.teavm.backend.wasm.dwarf.blob.Blob;
+import org.teavm.backend.wasm.blob.Blob;
 
 public class DwarfAbbreviation {
     int tag;
