@@ -19,10 +19,19 @@ import org.teavm.backend.wasm.blob.BinaryDataConsumer;
 import org.teavm.backend.wasm.blob.Blob;
 
 public class DebugSectionBuilder {
+    private String name;
     protected Blob blob = new Blob();
+
+    protected DebugSectionBuilder(String name) {
+        this.name = name;
+    }
 
     public void read(BinaryDataConsumer consumer) {
         blob.newReader(consumer).readRemaining();
+    }
+
+    public String name() {
+        return name;
     }
 
     public byte[] build() {
