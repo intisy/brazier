@@ -18,8 +18,6 @@ package org.teavm.backend.wasm.parser;
 import org.teavm.backend.wasm.model.WasmType;
 
 public interface CodeSectionListener {
-    void address(int address);
-
     void sectionStart(int functionCount);
 
     boolean functionStart(int index, int size);
@@ -28,7 +26,7 @@ public interface CodeSectionListener {
 
     void local(int start, int count, WasmType type);
 
-    void localsEnd();
+    CodeListener code();
 
     void functionEnd();
 
