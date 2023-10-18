@@ -26,7 +26,6 @@ public class EntryPointGenerator implements Injector {
     public void generate(InjectorContext context, MethodReference methodRef) throws IOException {
         context.getWriter().append("main.result = (");
         context.writeExpr(context.getArgument(0));
-        context.getWriter().append(").").appendField(new FieldReference("java.lang.String", "characters"));
-        context.getWriter().append(".data");
+        context.getWriter().append(").").appendField(new FieldReference("java.lang.String", "nativeString"));
     }
 }
