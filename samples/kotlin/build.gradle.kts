@@ -15,7 +15,7 @@
  */
 
 plugins {
-    kotlin("jvm") version "1.8.0"
+    kotlin("multiplatform") version "1.9.20"
     war
     id("org.teavm")
 }
@@ -27,4 +27,8 @@ dependencies {
 teavm.js {
     addedToWebApp = true
     mainClass = "org.teavm.samples.kotlin.HelloKt"
+}
+
+kotlin {
+    jvm()
 }
