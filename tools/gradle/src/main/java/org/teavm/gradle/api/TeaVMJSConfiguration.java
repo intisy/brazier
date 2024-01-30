@@ -31,4 +31,6 @@ public interface TeaVMJSConfiguration extends TeaVMWebConfiguration {
     Property<String> getTargetFileName();
 
     Property<SourceFilePolicy> getSourceFilePolicy();
+
+    Property<Integer> getMaxTopLevelNames();
 }
