@@ -15,16 +15,17 @@
  */
 package org.teavm.backend.wasm.model;
 
-import java.util.ArrayList;
-import java.util.List;
-
-public class WasmTag {
-    private List<WasmType> values = new ArrayList<>();
+public class WasmTag extends WasmEntity {
+    private WasmFunctionType type;
     WasmModule module;
     int index;
 
-    public List<WasmType> getValues() {
-        return values;
+    public WasmTag(WasmFunctionType type) {
+        this.type = type;
+    }
+
+    public WasmFunctionType getType() {
+        return type;
     }
 
     public int getIndex() {
