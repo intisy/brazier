@@ -16,9 +16,15 @@
 package org.teavm.backend.wasm.model;
 
 public abstract class WasmCompositeType extends WasmEntity {
+    private String name;
     private WasmType.Reference reference;
 
-    WasmCompositeType() {
+    WasmCompositeType(String name) {
+        this.name = name;
+    }
+
+    public String getName() {
+        return name;
     }
 
     public WasmType.Reference getReference() {
