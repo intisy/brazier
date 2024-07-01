@@ -15,20 +15,20 @@
  */
 package org.teavm.backend.wasm.model.expression;
 
-import org.teavm.backend.wasm.model.WasmCompositeType;
+import org.teavm.backend.wasm.model.WasmType;
 
 public class WasmNullConstant extends WasmExpression {
-    public WasmCompositeType type;
+    public WasmType.Reference type;
 
-    public WasmNullConstant(WasmCompositeType type) {
+    public WasmNullConstant(WasmType.Reference type) {
         this.type = type;
     }
 
-    public WasmCompositeType getType() {
+    public WasmType.Reference getType() {
         return type;
     }
 
-    public void setType(WasmCompositeType type) {
+    public void setType(WasmType.Reference type) {
         this.type = type;
     }
 
