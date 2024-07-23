@@ -15,10 +15,20 @@
  */
 package org.teavm.backend.wasm.generate.gc.classes;
 
+import org.teavm.model.FieldReference;
+import org.teavm.model.MethodReference;
 import org.teavm.model.ValueType;
 
 public interface WasmGCClassInfoProvider {
+    int CLASS_FIELD_OFFSET = 0;
+    int MONITOR_FIELD_OFFSET = 1;
+    int ARRAY_DATA_FIELD_OFFSET = 2;
+
     WasmGCClassInfo getClassInfo(ValueType type);
+
+    int getFieldIndex(FieldReference fieldRef);
+
+    int getVirtualMethodIndex(MethodReference methodRef);
 
     default WasmGCClassInfo getClassInfo(String name) {
         return getClassInfo(ValueType.object(name));
