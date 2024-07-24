@@ -15,10 +15,11 @@
  */
 package org.teavm.backend.wasm.model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class WasmStructure extends WasmCompositeType {
-    private List<WasmStorageType> fields;
+    private List<WasmStorageType> fields = new ArrayList<>();
 
     public WasmStructure(String name) {
         super(name);

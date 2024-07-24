@@ -16,11 +16,11 @@
 package org.teavm.model.util;
 
 import org.teavm.model.MethodReference;
-import org.teavm.model.ProgramReader;
+import org.teavm.model.Program;
 
 public class DefaultVariableCategoryProvider implements VariableCategoryProvider {
     @Override
-    public Object[] getCategories(ProgramReader program, MethodReference method) {
+    public Object[] getCategories(Program program, MethodReference method) {
         TypeInferer inferer = new TypeInferer();
         inferer.inferTypes(program, method);
         var categories = new Object[program.variableCount()];
