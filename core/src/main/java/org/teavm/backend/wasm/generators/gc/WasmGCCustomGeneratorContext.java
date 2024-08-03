@@ -16,10 +16,13 @@
 package org.teavm.backend.wasm.generators.gc;
 
 import org.teavm.backend.wasm.WasmFunctionTypes;
+import org.teavm.backend.wasm.generate.gc.classes.WasmGCTypeMapper;
 import org.teavm.backend.wasm.model.WasmModule;
 
 public interface WasmGCCustomGeneratorContext {
     WasmModule module();
 
     WasmFunctionTypes functionTypes();
+
+    WasmGCTypeMapper typeMapper();
 }
