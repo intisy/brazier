@@ -15,8 +15,11 @@
  */
 package org.teavm.backend.wasm.intrinsics.gc;
 
+import org.teavm.common.ServiceRepository;
 import org.teavm.model.ClassReaderSource;
 
 public interface WasmGCIntrinsicFactoryContext {
     ClassReaderSource classes();
+
+    ServiceRepository services();
 }
