@@ -61,5 +61,7 @@ public interface WasmGCIntrinsicContext {
 
     WasmTag exceptionTag();
 
+    String entryPoint();
+
     void addToInitializer(Consumer<WasmFunction> initializerContributor);
 }
