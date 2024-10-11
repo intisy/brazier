@@ -13,8 +13,9 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
-const { foo } = await (await import('/tests/simple/provider.js')).default;
+const { foo, bar } = await (await import('/tests/simple/provider.js')).default;
 
 export async function test() {
     assertEquals(23, foo());
+    assertEquals(["item0", "item1"], bar(2));
 }
