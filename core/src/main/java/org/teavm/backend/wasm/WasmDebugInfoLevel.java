@@ -16,7 +16,6 @@
 package org.teavm.backend.wasm;
 
 public enum WasmDebugInfoLevel {
-    NONE,
     DEOBFUSCATION,
     FULL
 }
