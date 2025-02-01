@@ -190,22 +190,6 @@ public class AddressIntrinsic implements WasmIntrinsic {
     }
 
     private static int getAlignment(ValueType type) {
-        if (type instanceof ValueType.Primitive) {
-            switch (((ValueType.Primitive) type).getKind()) {
-                case BOOLEAN:
-                case BYTE:
-                    return 1;
-                case SHORT:
-                case CHARACTER:
-                    return 2;
-                case INTEGER:
-                case FLOAT:
-                    return 4;
-                case LONG:
-                case DOUBLE:
-                    return 8;
-            }
-        }
-        return 4;
+        return WasmClassGenerator.getTypeSize(type);
     }
 }
