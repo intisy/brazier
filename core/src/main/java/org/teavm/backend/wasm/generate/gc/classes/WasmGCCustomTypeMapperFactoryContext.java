@@ -15,6 +15,7 @@
  */
 package org.teavm.backend.wasm.generate.gc.classes;
 
+import org.teavm.backend.wasm.WasmFunctionTypes;
 import org.teavm.backend.wasm.generate.gc.WasmGCNameProvider;
 import org.teavm.backend.wasm.model.WasmModule;
 import org.teavm.model.ClassReaderSource;
@@ -31,4 +32,6 @@ public interface WasmGCCustomTypeMapperFactoryContext {
     WasmGCTypeMapper typeMapper();
 
     WasmGCNameProvider names();
+
+    WasmFunctionTypes functionTypes();
 }
