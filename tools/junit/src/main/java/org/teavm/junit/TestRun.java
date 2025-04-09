@@ -15,54 +15,33 @@
  */
 package org.teavm.junit;
 
-import java.io.File;
 import java.lang.reflect.Method;
 
 class TestRun {
+    TestRunGroup group;
     private String name;
-    private File baseDirectory;
     private Method method;
-    private String fileName;
-    private TestPlatform kind;
     private String argument;
-    private boolean module;
 
-    TestRun(String name, File baseDirectory, Method method, String fileName, TestPlatform kind,
-            String argument, boolean module) {
+    public TestRun(String name, Method method, String argument) {
         this.name = name;
-        this.baseDirectory = baseDirectory;
         this.method = method;
-        this.fileName = fileName;
-        this.kind = kind;
         this.argument = argument;
-        this.module = module;
     }
 
-    public String getName() {
+    TestRunGroup getGroup() {
+        return group;
+    }
+
+    String getName() {
         return name;
-    }
-
-    public File getBaseDirectory() {
-        return baseDirectory;
     }
 
     public Method getMethod() {
         return method;
     }
 
-    public String getFileName() {
-        return fileName;
-    }
-
-    public TestPlatform getKind() {
-        return kind;
-    }
-
-    public String getArgument() {
+    String getArgument() {
         return argument;
-    }
-
-    public boolean isModule() {
-        return module;
     }
 }
