@@ -16,9 +16,6 @@
 package org.teavm.classlib.impl.nio;
 
 import java.nio.Buffer;
-import org.teavm.classlib.PlatformDetector;
-import org.teavm.classlib.java.nio.TJSBufferHelper;
-import org.teavm.classlib.java.nio.TNativeBuffer;
 
 public final class Buffers {
     private Buffers() {
@@ -28,17 +25,8 @@ public final class Buffers {
         if (!buffer.isDirect()) {
             throw new IllegalArgumentException("Can only free direct buffer");
         }
-        if (PlatformDetector.isWebAssemblyGC()) {
-            if (buffer instanceof TNativeBuffer) {
-                var nativeBuffer = (TNativeBuffer) buffer;
-                nativeBuffer.release();
-            }
-        } else if (PlatformDetector.isC()) {
-            if (buffer instanceof TNativeBuffer) {
-                var nativeBuffer = (TNativeBuffer) buffer;
-                nativeBuffer.release();
-                TJSBufferHelper.WasmGC.unregister(nativeBuffer);
-            }
-        }
+        releaseNative(buffer);
     }
+
+    private static native void releaseNative(Buffer buffer);
 }
