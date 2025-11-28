@@ -15,7 +15,7 @@
  */
 package org.teavm.classlib.java.lang.reflect;
 
-class TGenericArrayTypeImpl implements TGenericArrayType {
+class TGenericArrayTypeImpl extends TLazyResolvedType implements TGenericArrayType {
     private TType genericComponentType;
 
     TGenericArrayTypeImpl(TType genericComponentType) {
@@ -29,5 +29,10 @@ class TGenericArrayTypeImpl implements TGenericArrayType {
     @Override
     public TType getGenericComponentType() {
         return genericComponentType;
+    }
+
+    @Override
+    void resolve(TGenericDeclaration declaration) {
+        genericComponentType = TTypeVariableStub.resolve(genericComponentType, declaration);
     }
 }
