@@ -28,6 +28,4 @@ dependencies {
 teavm.wasmGC {
     addedToWebApp = true
     mainClass = "org.teavm.samples.wasmsab.Main"
-    importedWasmMemory = true
-    maxDirectBuffersSize = 32
 }
