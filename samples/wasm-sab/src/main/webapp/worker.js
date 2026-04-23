@@ -20,9 +20,6 @@ async function launch() {
     let teavm = await TeaVM.wasmGC.load("wasm-gc/wasm-sab.wasm", {
         stackDeobfuscator: {
             enabled: true
-        },
-        memory: {
-            shared: true
         }
     });
     teavm.exports.main([]);
