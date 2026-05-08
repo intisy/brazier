@@ -16,8 +16,8 @@
 package org.teavm.backend.wasm.intrinsics;
 
 import org.teavm.ast.InvocationExpr;
-import org.teavm.backend.wasm.model.expression.WasmInt32Subtype;
 import org.teavm.backend.wasm.model.instruction.WasmInstructionBuilder;
+import org.teavm.backend.wasm.model.instruction.WasmInt32Subtype;
 
 public class WasmGCResourcesIntrinsic implements WasmGCIntrinsic {
     @Override
