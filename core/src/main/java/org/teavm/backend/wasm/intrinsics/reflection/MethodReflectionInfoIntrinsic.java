@@ -30,18 +30,18 @@ public class MethodReflectionInfoIntrinsic implements WasmGCIntrinsic {
                 context.generate(builder, invocation.getArguments().get(0));
                 builder.structGet(infoStruct.structure(), infoStruct.genericReturnTypeIndex());
                 break;
-            case "genericParameterTypeCount":
+            case "parameterInfoCount":
                 WasmGCGenerationUtil.getArrayLengthOfNullable(builder, b -> {
                     context.generate(b, invocation.getArguments().get(0));
-                    b.structGet(infoStruct.structure(), infoStruct.genericParameterTypesIndex());
+                    b.structGet(infoStruct.structure(), infoStruct.parameterInfosIndex());
                 });
                 break;
-            case "genericParameterType": {
-                var array = context.classInfoProvider().reflectionTypes().genericTypeArray();
+            case "parameterInfo": {
+                var paramInfoStruct = context.classInfoProvider().reflectionTypes().parameterInfo();
                 context.generate(builder, invocation.getArguments().get(0));
-                builder.structGet(infoStruct.structure(), infoStruct.genericParameterTypesIndex());
+                builder.structGet(infoStruct.structure(), infoStruct.parameterInfosIndex());
                 context.generate(builder, invocation.getArguments().get(1));
-                builder.arrayGet(array);
+                builder.arrayGet(paramInfoStruct.array());
                 break;
             }
             case "annotationCount":

@@ -33,7 +33,7 @@ public class MethodReflectionInfoStruct {
 
     private WasmStructure structure;
     private int genericReturnTypeIndex = -1;
-    private int genericParameterTypesIndex = -1;
+    private int parameterInfosIndex = -1;
     private int annotationsIndex = -1;
     private int typeParametersIndex = -1;
 
@@ -53,10 +53,10 @@ public class MethodReflectionInfoStruct {
             genericReturnTypeIndex = fields.size();
             fields.add(new WasmField(WasmType.STRUCT, "genericReturnType"));
         }
-        if (dependency.getMethod(new MethodReference(MethodReflectionInfo.class, "genericParameterTypeCount",
+        if (dependency.getMethod(new MethodReference(MethodReflectionInfo.class, "parameterInfoCount",
                 int.class)) != null) {
-            genericParameterTypesIndex = fields.size();
-            fields.add(new WasmField(classInfoProvider.reflectionTypes().genericTypeArray(), "genericParameterType"));
+            parameterInfosIndex = fields.size();
+            fields.add(new WasmField(classInfoProvider.reflectionTypes().parameterInfo().array(), "parameterInfos"));
         }
         if (dependency.getMethod(new MethodReference(MethodReflectionInfo.class, "annotationCount",
                 int.class)) != null) {
@@ -81,9 +81,9 @@ public class MethodReflectionInfoStruct {
         return genericReturnTypeIndex;
     }
 
-    public int genericParameterTypesIndex() {
+    public int parameterInfosIndex() {
         init();
-        return genericParameterTypesIndex;
+        return parameterInfosIndex;
     }
 
     public int annotationsIndex() {

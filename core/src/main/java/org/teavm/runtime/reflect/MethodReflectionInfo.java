@@ -22,10 +22,10 @@ public final class MethodReflectionInfo extends ReflectionInfo {
     public native GenericTypeInfo genericReturnType();
 
     @Unmanaged
-    public native int genericParameterTypeCount();
+    public native int parameterInfoCount();
 
     @Unmanaged
-    public native GenericTypeInfo genericParameterType(int index);
+    public native ParameterInfo parameterInfo(int index);
 
     @Unmanaged
     public native int annotationCount();

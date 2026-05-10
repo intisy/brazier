@@ -38,13 +38,13 @@ public class MethodReflectionInfoGenerator implements Injector {
                 context.writeExpr(context.getArgument(0), Precedence.MEMBER_ACCESS);
                 context.getWriter().append(".genericReturnType");
                 break;
-            case "genericParameterTypeCount":
+            case "parameterInfoCount":
                 context.writeExpr(context.getArgument(0), Precedence.MEMBER_ACCESS);
-                context.getWriter().append(".genericParameterTypes.length");
+                context.getWriter().append(".parameterInfos.length");
                 break;
-            case "genericParameterType":
+            case "parameterInfo":
                 context.writeExpr(context.getArgument(0), Precedence.MEMBER_ACCESS);
-                context.getWriter().append(".genericParameterTypes[");
+                context.getWriter().append(".parameterInfos[");
                 context.writeExpr(context.getArgument(1), Precedence.min());
                 context.getWriter().append("]");
                 break;
