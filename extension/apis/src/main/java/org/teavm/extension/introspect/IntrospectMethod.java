@@ -25,8 +25,4 @@ public interface IntrospectMethod extends IntrospectMember, IntrospectGenericDec
     List<? extends IntrospectParameter> parameters();
 
     List<? extends IntrospectClass<? extends Throwable>> exceptionTypes();
-
-    Object invoke(Object obj, Object... args);
-
-    Object construct(Object... args);
 }
