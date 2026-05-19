@@ -23,6 +23,7 @@ description = "Declaration of TeaVM compiler extension PI"
 
 dependencies {
     api(project(":extension:apis"))
+    testImplementation(libs.junit)
 }
 
 teavmPublish {
