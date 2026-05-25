@@ -20,10 +20,6 @@ import org.gradle.api.provider.ListProperty;
 import org.gradle.api.provider.Property;
 
 public interface TeaVMDevServerConfiguration {
-    Property<Boolean> getStackDeobfuscated();
-
-    Property<Boolean> getIndicator();
-
     Property<Boolean> getAutoReload();
 
     Property<Integer> getPort();
