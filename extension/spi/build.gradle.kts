@@ -19,11 +19,11 @@ plugins {
     `teavm-publish`
 }
 
-description = "Declaration of TeaVM compiler extension PI"
+description = "Declaration of TeaVM compiler extension SPI"
 
 dependencies {
     api(project(":extension:apis"))
-    testImplementation(libs.junit)
+    implementation(project(":extension:spi-util"))
 }
 
 teavmPublish {
