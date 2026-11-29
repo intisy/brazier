@@ -25,3 +25,9 @@ jobs:
         -Pteavm.tests.wasm-gc=false
         -Pteavm.localNodeJS=true
         -Dorg.gradle.jvmargs="-Xmx2g -XX:MaxMetaspaceSize=512m"
+
+  promote:
+    needs: test
+    uses: intisy/workflows/.github/workflows/promote.yml@main
+    permissions:
+      contents: write
