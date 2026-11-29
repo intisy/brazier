@@ -26,8 +26,18 @@ jobs:
         -Pteavm.localNodeJS=true
         -Dorg.gradle.jvmargs="-Xmx2g -XX:MaxMetaspaceSize=512m"
 
+  fork-diff:
+    uses: intisy/workflows/.github/workflows/fork-diff.yml@main
+    with:
+      baseline_ref: upstream-0.15.0
+      marker: 'Modified 2026 by the Brazier project'
+      # Upstream's README is deleted rather than edited, because this organisation generates a README
+      # onto the default branch from CONTENT.md and a docs config.
+      allow_deleted: |
+        README.md
+
   promote:
-    needs: test
+    needs: [test, fork-diff]
     uses: intisy/workflows/.github/workflows/promote.yml@main
     permissions:
       contents: write
